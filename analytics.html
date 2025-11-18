@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>KYZU analytics</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="/index.html" class="logo">
+        <img src="css/KYZU logo (3).png" alt="KYZU" style="height: 40px; width: auto;">
+        <span>KYZU</span>
+      </a>
+      
+      <nav class="header-nav">
+        <div class="search-container">
+          <input type="text" class="search-input" id="search-input" placeholder="Поиск товаров...">
+          <span class="search-icon">🔍</span>
+          <div class="search-dropdown" id="search-dropdown"></div>
+        </div>
+      </nav>
+      
+      <div class="header-actions">
+        <div class="user-menu" style="display: none;">
+          <a href="/cart.html" class="icon-btn" title="Корзина">
+            🛒
+            <span id="cart-count" class="badge badge-accent" style="margin-left: 0.25rem; display: none;">0</span>
+          </a>
+          
+          <a href="/seller.html" class="btn btn-secondary btn-small">Панель продавца</a>
+          <a href="/analytics.html" class="btn btn-secondary btn-small">Аналитика</a>
+          
+          <a href="/account.html" class="btn btn-secondary btn-small">
+            <span class="user-name">Пользователь</span>
+          </a>
+          <button class="btn btn-danger btn-small" onclick="logout()">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <h1 class="page-title">Аналитика продаж</h1>
+    
+    <div id="analytics-loading" class="loading">
+      <div class="spinner"></div>
+      <p>Загрузка аналитики...</p>
+    </div>
+    
+    <div id="analytics-content" style="display: none;"></div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024 KYZU marketplace by FIP-16. Все права защищены.</p>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/analytics.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      if (!isSeller()) {
+        window.location.href = '/index.html';
+        return;
+      }
+      
+      loadAnalytics();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>
+

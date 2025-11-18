@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "name": "Косметика Премиум",
+    "email": "premium@cosmetic.ru",
+    "rating": 4.8,
+    "productsCount": 45,
+    "tariff": "pro",
+    "description": "Профессиональная косметика премиум-класса"
+  },
+  {
+    "id": 2,
+    "name": "Магазин красоты",
+    "email": "beauty@shop.ru",
+    "rating": 4.6,
+    "productsCount": 28,
+    "tariff": "basic",
+    "description": "Широкий ассортимент косметики для всех"
+  },
+  {
+    "id": 3,
+    "name": "Красота и здоровье",
+    "email": "health@beauty.ru",
+    "rating": 4.5,
+    "productsCount": 8,
+    "tariff": "free",
+    "description": "Натуральная косметика и средства ухода"
+  }
+]
+

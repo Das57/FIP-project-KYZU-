@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Личный кабинет </title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .account-tabs {
+      display: flex;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      border-bottom: 2px solid var(--border);
+    }
+    .tab {
+      padding: 1rem 2rem;
+      background: none;
+      border: none;
+      color: var(--muted);
+      cursor: pointer;
+      font-size: 1rem;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      transition: all 0.3s ease;
+    }
+    .tab.active {
+      color: var(--accent);
+      border-bottom-color: var(--accent);
+    }
+    .tab-content {
+      display: none;
+    }
+    .tab-content.active {
+      display: block;
+    }
+    .order-item {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.1);
+    }
+    .order-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1rem;
+    }
+    .order-status {
+      padding: 0.5rem 1rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .status-pending {
+      background: rgba(255, 152, 0, 0.2);
+      color: var(--warning);
+    }
+    .status-processing {
+      background: rgba(33, 150, 243, 0.2);
+      color: #2196F3;
+    }
+    .status-shipped {
+      background: rgba(76, 175, 80, 0.2);
+      color: var(--success);
+    }
+    .status-delivered {
+      background: rgba(76, 175, 80, 0.3);
+      color: var(--success);
+    }
+    .store-item {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 1.5rem;
+      margin-bottom: 1rem;
+      box-shadow: 0 2px 10px rgba(168, 85, 247, 0.1);
+    }
+    .store-distance {
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="header-content">
+      <a href="/index.html" class="logo">
+        <img src="css/KYZU logo (3).png" alt="KYZU" style="height: 40px; width: auto;">
+        <span>KYZU</span>
+      </a>
+      
+      <nav class="header-nav">
+        <div class="search-container">
+          <input type="text" class="search-input" id="search-input" placeholder="Поиск товаров...">
+          <span class="search-icon">🔍</span>
+          <div class="search-dropdown" id="search-dropdown"></div>
+        </div>
+      </nav>
+      
+      <div class="header-actions">
+        <div class="auth-buttons" style="display: none;">
+          <a href="/login.html" class="btn btn-secondary btn-small">Войти</a>
+          <a href="/signup.html" class="btn btn-primary btn-small">Регистрация</a>
+        </div>
+        
+        <div class="user-menu" style="display: none;">
+          <a href="/cart.html" class="icon-btn" title="Корзина">
+            🛒
+            <span id="cart-count" class="badge badge-accent" style="margin-left: 0.25rem; display: none;">0</span>
+          </a>
+          
+          <div class="seller-only" style="display: none;">
+            <a href="/seller.html" class="btn btn-secondary btn-small">Панель продавца</a>
+            <a href="/analytics.html" class="btn btn-secondary btn-small">Аналитика</a>
+          </div>
+          
+          <a href="/account.html" class="btn btn-secondary btn-small">
+            <span class="user-name">Пользователь</span>
+          </a>
+          <button class="btn btn-danger btn-small" onclick="logout()">Выйти</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container">
+    <h1 class="page-title">Личный кабинет</h1>
+    
+    <div class="account-tabs">
+      <button class="tab active" onclick="switchTab('orders')">Мои заказы</button>
+      <button class="tab" onclick="switchTab('history')">История покупок</button>
+      <button class="tab" onclick="switchTab('stores')">Ближайшие магазины</button>
+    </div>
+    
+    <!-- Заказы -->
+    <div id="tab-orders" class="tab-content active">
+      <h2 class="section-title">Текущие заказы</h2>
+      <div id="orders-container"></div>
+    </div>
+    
+    <!-- История -->
+    <div id="tab-history" class="tab-content">
+      <h2 class="section-title">История покупок</h2>
+      <div id="history-container"></div>
+    </div>
+    
+    <!-- Магазины -->
+    <div id="tab-stores" class="tab-content">
+      <h2 class="section-title">Ближайшие магазины</h2>
+      <div id="stores-loading" class="loading" style="display: none;">
+        <div class="spinner"></div>
+        <p>Определение местоположения...</p>
+      </div>
+      <div id="stores-container"></div>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>&copy; 2024 KYZU by FIP-16. Все права защищены.</p>
+  </footer>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+  <script src="js/search.js"></script>
+  <script src="js/cart.js"></script>
+  <script>
+    function switchTab(tabName) {
+      document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+      document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+      
+      event.target.classList.add('active');
+      document.getElementById(`tab-${tabName}`).classList.add('active');
+      
+      if (tabName === 'stores') {
+        loadStores();
+      }
+    }
+
+    async function loadOrders() {
+      const user = getCurrentUser();
+      if (!user) return;
+      
+      try {
+        const orders = await api.getUserOrders(user.userId);
+        const container = document.getElementById('orders-container');
+        
+        const currentOrders = orders.filter(o => o.status !== 'delivered');
+        const historyOrders = orders.filter(o => o.status === 'delivered');
+        
+        if (currentOrders.length === 0) {
+          container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📦</div><h3>Нет активных заказов</h3></div>';
+        } else {
+          container.innerHTML = '';
+          currentOrders.forEach(order => {
+            container.appendChild(createOrderCard(order));
+          });
+        }
+        
+        const historyContainer = document.getElementById('history-container');
+        if (historyOrders.length === 0) {
+          historyContainer.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📋</div><h3>История покупок пуста</h3></div>';
+        } else {
+          historyContainer.innerHTML = '';
+          historyOrders.forEach(order => {
+            historyContainer.appendChild(createOrderCard(order));
+          });
+        }
+      } catch (error) {
+        showNotification('Ошибка загрузки заказов', 'error');
+      }
+    }
+
+    function createOrderCard(order) {
+      const card = createElement('div', 'order-item');
+      
+      const statusClass = `status-${order.status}`;
+      const statusText = {
+        'pending': 'Ожидает обработки',
+        'processing': 'В обработке',
+        'shipped': 'Отправлен',
+        'delivered': 'Доставлен'
+      };
+      
+      card.innerHTML = `
+        <div class="order-header">
+          <div>
+            <strong>Заказ #${order.id}</strong>
+            <div style="color: var(--muted); margin-top: 0.5rem;">${formatDate(order.createdAt)}</div>
+          </div>
+          <div class="order-status ${statusClass}">${statusText[order.status] || order.status}</div>
+        </div>
+        <div>
+          <div style="margin-bottom: 0.5rem;"><strong>Товаров:</strong> ${order.items.length}</div>
+          <div style="font-size: 1.2rem; color: var(--accent); font-weight: bold;">
+            ${formatPrice(order.total)}
+          </div>
+        </div>
+      `;
+      
+      return card;
+    }
+
+    async function loadStores() {
+      const loading = document.getElementById('stores-loading');
+      const container = document.getElementById('stores-container');
+      
+      loading.style.display = 'block';
+      container.innerHTML = '';
+      
+      if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(
+          async (position) => {
+            const lat = position.coords.latitude;
+            const lng = position.coords.longitude;
+            
+            try {
+              const stores = await api.getStores(lat, lng);
+              loading.style.display = 'none';
+              
+              if (stores.length === 0) {
+                container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📍</div><h3>Магазины не найдены</h3></div>';
+                return;
+              }
+              
+              stores.forEach(store => {
+                const storeItem = createElement('div', 'store-item');
+                storeItem.innerHTML = `
+                  <h3 style="margin-bottom: 0.5rem; color: var(--accent);">${store.name}</h3>
+                  <div style="color: var(--muted); margin-bottom: 0.5rem;">${store.address}</div>
+                  <div style="margin-bottom: 0.5rem;">
+                    <span style="color: var(--muted);">Телефон:</span> ${store.phone}
+                  </div>
+                  <div style="margin-bottom: 0.5rem;">
+                    <span style="color: var(--muted);">Часы работы:</span> ${store.hours}
+                  </div>
+                  <div class="store-distance">
+                    📍 ${store.distance.toFixed(1)} км от вас
+                  </div>
+                `;
+                container.appendChild(storeItem);
+              });
+            } catch (error) {
+              loading.style.display = 'none';
+              showNotification('Ошибка загрузки магазинов', 'error');
+            }
+          },
+          async (error) => {
+            // Если геолокация недоступна, загружаем без координат
+            try {
+              const stores = await api.getStores();
+              loading.style.display = 'none';
+              
+              stores.forEach(store => {
+                const storeItem = createElement('div', 'store-item');
+                storeItem.innerHTML = `
+                  <h3 style="margin-bottom: 0.5rem; color: var(--accent);">${store.name}</h3>
+                  <div style="color: var(--muted); margin-bottom: 0.5rem;">${store.address}</div>
+                  <div style="margin-bottom: 0.5rem;">
+                    <span style="color: var(--muted);">Телефон:</span> ${store.phone}
+                  </div>
+                  <div style="margin-bottom: 0.5rem;">
+                    <span style="color: var(--muted);">Часы работы:</span> ${store.hours}
+                  </div>
+                `;
+                container.appendChild(storeItem);
+              });
+            } catch (err) {
+              loading.style.display = 'none';
+              showNotification('Ошибка загрузки магазинов', 'error');
+            }
+          }
+        );
+      } else {
+        // Геолокация не поддерживается
+        loading.style.display = 'none';
+        container.innerHTML = '<div class="empty-state"><div class="empty-state-icon">📍</div><h3>Геолокация не поддерживается</h3></div>';
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadOrders();
+      updateCartCount();
+    });
+  </script>
+</body>
+</html>
+

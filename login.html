@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Вход</title>
+  <link rel="stylesheet" href="css/theme.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <style>
+    .auth-container {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+    }
+    .auth-card {
+      background: var(--white);
+      border: 2px solid var(--border);
+      border-radius: 12px;
+      padding: 3rem;
+      max-width: 450px;
+      width: 100%;
+      box-shadow: 0 8px 30px rgba(168, 85, 247, 0.2);
+    }
+    .auth-title {
+      font-size: 2rem;
+      margin-bottom: 0.5rem;
+      background: linear-gradient(135deg, var(--accent) 0%, var(--primary) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .auth-subtitle {
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+    .auth-link {
+      text-align: center;
+      margin-top: 1.5rem;
+      color: var(--muted);
+    }
+    .auth-link a {
+      color: var(--accent);
+      font-weight: 600;
+    }
+  </style>
+</head>
+<body>
+  <div class="auth-container">
+    <div class="auth-card">
+      <h1 class="auth-title">Вход</h1>
+      <p class="auth-subtitle">Войдите в свой аккаунт</p>
+      
+      <form id="login-form" onsubmit="handleLogin(event)">
+        <div class="form-group">
+          <label class="form-label" for="email">Email</label>
+          <input type="email" class="form-input" id="email" required placeholder="your@email.com">
+        </div>
+        
+        <div class="form-group">
+          <label class="form-label" for="password">Пароль</label>
+          <input type="password" class="form-input" id="password" required placeholder="••••••••">
+        </div>
+        
+        <div id="error-message" class="alert alert-error" style="display: none;"></div>
+        
+        <button type="submit" class="btn btn-primary" style="width: 100%;">
+          Войти
+        </button>
+      </form>
+      
+      <div class="auth-link">
+        Нет аккаунта? <a href="/signup.html">Зарегистрироваться</a>
+      </div>
+    </div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/api.js"></script>
+  <script src="js/auth.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,27 @@
+[
+  {
+    "id": 101,
+    "title": "Тональный крем 'Сияние кожи'",
+    "price": 1599,
+    "category": "Лицо",
+    "imageUrl": "https://via.placeholder.com/400x400/7A32D4/FFFFFF?text=Тональный+крем",
+    "description": "Тональный крем с эффектом сияния для всех типов кожи"
+  },
+  {
+    "id": 102,
+    "title": "Помада 'Классика'",
+    "price": 799,
+    "category": "Губы",
+    "imageUrl": "https://via.placeholder.com/400x400/FF4EC8/FFFFFF?text=Помада",
+    "description": "Классическая помада с насыщенным цветом"
+  },
+  {
+    "id": 103,
+    "title": "Тени для век 'Пастель'",
+    "price": 999,
+    "category": "Макияж глаз",
+    "imageUrl": "https://via.placeholder.com/400x400/FFC7E6/000000?text=Тени",
+    "description": "Нежные пастельные тени для создания дневного макияжа"
+  }
+]
+

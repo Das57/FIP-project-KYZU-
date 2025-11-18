@@ -1,0 +1,65 @@
+{
+  "1": {
+    "totalSales": 125000,
+    "totalOrders": 342,
+    "averageOrder": 365.5,
+    "topProducts": [
+      { "id": 3, "title": "Тональный крем 'Идеальная кожа'", "sales": 89, "revenue": 169111 },
+      { "id": 1, "title": "Палетка теней для век 'Небесная радуга'", "sales": 67, "revenue": 87033 },
+      { "id": 5, "title": "Румяна 'Розовое сияние'", "sales": 54, "revenue": 40446 }
+    ],
+    "categoryBreakdown": [
+      { "category": "Лицо", "sales": 156, "revenue": 89234 },
+      { "category": "Макияж глаз", "sales": 98, "revenue": 23456 },
+      { "category": "Губы", "sales": 88, "revenue": 12310 }
+    ],
+    "monthlyTrend": [
+      { "month": "Январь", "sales": 28000, "orders": 78 },
+      { "month": "Февраль", "sales": 32000, "orders": 89 },
+      { "month": "Март", "sales": 35000, "orders": 95 },
+      { "month": "Апрель", "sales": 30000, "orders": 80 }
+    ],
+    "forecast": {
+      "nextMonth": 38000,
+      "growth": 12.5
+    },
+    "seasonality": {
+      "spring": 1.2,
+      "summer": 1.4,
+      "autumn": 1.1,
+      "winter": 0.9
+    },
+    "recommendations": [
+      "Увеличьте запас тонального крема - высокий спрос",
+      "Рассмотрите скидки на палетки теней в преддверии праздников",
+      "Рекомендуется расширить линейку средств для лица"
+    ]
+  },
+  "2": {
+    "totalSales": 78000,
+    "totalOrders": 201,
+    "averageOrder": 388.1,
+    "topProducts": [
+      { "id": 2, "title": "Помада матовая 'Красная страсть'", "sales": 56, "revenue": 50344 },
+      { "id": 4, "title": "Тушь для ресниц 'Объём навсегда'", "sales": 48, "revenue": 28752 },
+      { "id": 6, "title": "Консилер 'Маскировка идеальная'", "sales": 42, "revenue": 27258 }
+    ],
+    "categoryBreakdown": [
+      { "category": "Губы", "sales": 78, "revenue": 45678 },
+      { "category": "Макияж глаз", "sales": 65, "revenue": 23456 },
+      { "category": "Лицо", "sales": 58, "revenue": 8866 }
+    ],
+    "monthlyTrend": [
+      { "month": "Январь", "sales": 18000, "orders": 45 },
+      { "month": "Февраль", "sales": 20000, "orders": 52 },
+      { "month": "Март", "sales": 22000, "orders": 58 },
+      { "month": "Апрель", "sales": 18000, "orders": 46 }
+    ]
+  },
+  "3": {
+    "totalSales": 12000,
+    "totalOrders": 23,
+    "averageOrder": 521.7
+  }
+}
+
